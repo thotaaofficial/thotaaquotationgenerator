@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>THOTAA Professional Quotation</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+/* =========================================================
+GLOBAL
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-print-color-adjust:exact !important;
+print-color-adjust:exact !important;
+}
+
+:root{
+--navy:#102542;
+--gold:#d4af37;
+--light:#f5f7fa;
+--border:#d9e0ea;
+}
+
+html,
+body{
+overflow-x:hidden;
+background:#eef2f7;
+font-family:'Poppins',sans-serif;
+color:#222;
+}
+
+body{
+padding:30px 0;
+}
+
+/* =========================================================
+FORM SECTION
+========================================================= */
+
+.form-wrapper{
+width:210mm;
+margin:auto auto 25px;
+background:#fff;
+padding:30px;
+border-radius:14px;
+box-shadow:0 5px 30px rgba(0,0,0,0.08);
+}
+
+.section-title{
+font-size:22px;
+font-weight:600;
+margin-bottom:20px;
+color:var(--navy);
+}
+
+.form-control{
+border-radius:8px;
+padding:12px;
+font-size:14px;
+border:1px solid #ccd5e0;
+}
+
+textarea.form-control{
+min-height:130px;
+resize:none;
+}
+
+.btn-main{
+background:var(--navy);
+color:#fff;
+border:none;
+padding:12px 22px;
+border-radius:8px;
+font-weight:500;
+}
+
+.btn-main:hover{
+background:#17375d;
+color:#fff;
+}
+
+/* =========================================================
+QUOTATION DOCUMENT
+========================================================= */
+
+.quotation-document{
+width:210mm;
+min-height:297mm;
+margin:auto;
+background:#fff;
+position:relative;
+box-shadow:0 10px 35px rgba(0,0,0,0.12);
+}
+
+/* =========================================================
+HEADER
+========================================================= */
+
+.pdf-header{
+background:var(--navy);
+color:#fff;
+padding:16px 24px;
+display:flex;
+align-items:center;
+width:100%;
+}
+
+.header-left{
+display:flex;
+align-items:center;
+gap:16px;
+}
+
+.header-left img{
+width:65px;
+height:65px;
+object-fit:contain;
+display:block;
+background:transparent;
+}
+
+.company-name{
+font-size:26px;
+font-weight:700;
+line-height:1.2;
+}
+
+/* =========================================================
+BODY CONTENT
+========================================================= */
+
+.pdf-body{
+padding:30px;
+padding-bottom:120px;
+}
+
+/* =========================================================
+TITLE
+========================================================= */
+
+.quote-title{
+text-align:center;
+font-size:30px;
+font-weight:700;
+color:var(--navy);
+margin-bottom:30px;
+letter-spacing:1px;
+}
+
+/* =========================================================
+INFO BAR
+========================================================= */
+
+.info-bar{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:12px;
+margin-bottom:28px;
+font-size:13px;
+}
+
+/* =========================================================
+CLIENT DETAILS
+========================================================= */
+
+.client-box{
+margin-bottom:28px;
+break-inside:avoid;
+}
+
+.client-heading{
+font-size:18px;
+font-weight:600;
+color:var(--navy);
+border-bottom:2px solid var(--navy);
+padding-bottom:6px;
+margin-bottom:16px;
+}
+
+.client-details{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px 40px;
+}
+
+.client-details p{
+margin-bottom:8px;
+font-size:14px;
+}
+
+/* =========================================================
+TABLE
+========================================================= */
+
+.table-responsive{
+overflow:visible;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+}
+
+thead{
+display:table-header-group;
+}
+
+tfoot{
+display:table-footer-group;
+}
+
+tbody tr{
+page-break-inside:avoid;
+break-inside:avoid;
+}
+
+th{
+background:var(--navy);
+color:#fff;
+padding:12px 8px;
+border:1px solid #29405d;
+font-size:13px;
+text-align:center;
+font-weight:600;
+}
+
+td{
+padding:11px 8px;
+border:1px solid #d7dee8;
+font-size:13px;
+text-align:center;
+vertical-align:middle;
+}
+
+.desc{
+text-align:left;
+}
+
+/* =========================================================
+TOTAL SECTION
+========================================================= */
+
+.total-wrapper{
+display:flex;
+justify-content:flex-end;
+margin-top:28px;
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+.total-box{
+width:330px;
+border:1px solid var(--navy);
+}
+
+.total-row{
+display:flex;
+justify-content:space-between;
+padding:12px 15px;
+border-bottom:1px solid #d8dee8;
+font-size:14px;
+}
+
+.total-row:last-child{
+background:var(--navy);
+color:#fff;
+font-weight:600;
+font-size:16px;
+border-bottom:none;
+}
+
+/* =========================================================
+TERMS
+========================================================= */
+
+.terms-box{
+margin-top:35px;
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+.terms-box h5{
+color:var(--navy);
+font-weight:600;
+margin-bottom:14px;
+}
+
+.terms-box ul{
+padding-left:18px;
+font-size:13px;
+line-height:1.9;
+}
+
+.terms-box li{
+margin-bottom:6px;
+}
+
+.dynamic-notes{
+background:#f7f9fc;
+padding:14px;
+border-left:4px solid var(--navy);
+list-style:none;
+margin-top:14px;
+}
+
+/* =========================================================
+SIGNATURE
+========================================================= */
+
+.signature-section{
+display:flex;
+justify-content:flex-end;
+margin-top:45px;
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+.signature-box{
+text-align:center;
+}
+
+.signature-box img{
+width:160px;
+object-fit:contain;
+margin-bottom:8px;
+}
+
+.signature-box p{
+margin-bottom:4px;
+font-size:13px;
+}
+
+/* =========================================================
+FOOTER
+========================================================= */
+
+.pdf-footer{
+background:var(--navy);
+color:#fff;
+padding:12px 20px;
+width:100%;
+}
+
+.footer-inner{
+display:flex;
+flex-direction:column;
+gap:6px;
+text-align:center;
+font-size:11px;
+line-height:1.7;
+word-break:break-word;
+}
+
+.footer-row{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.footer-row i{
+color:var(--gold);
+}
+
+/* =========================================================
+BUTTONS
+========================================================= */
+
+.action-buttons{
+text-align:center;
+margin:25px 0;
+}
+
+.action-buttons button{
+margin:8px;
+}
+
+/* =========================================================
+PRINT SETTINGS
+========================================================= */
+
+@page{
+size:A4;
+margin:20mm 10mm 24mm 10mm;
+}
+
+/*
+IMPORTANT FOR USERS:
+
+In browser print dialog:
+TURN OFF:
+"Headers and Footers"
+
+This removes:
+- URL
+- file:/// path
+- date/time
+- browser metadata
+*/
+
+@media print{
+
+html,
+body{
+background:#fff !important;
+width:210mm;
+height:auto;
+overflow:visible !important;
+}
+
+body{
+padding:0;
+margin:0;
+}
+
+/* HIDE FORM + BUTTONS */
+
+.form-wrapper,
+.action-buttons,
+.no-print{
+display:none !important;
+}
+
+/* REMOVE SHADOW */
+
+.quotation-document{
+width:100%;
+margin:0;
+box-shadow:none;
+overflow:visible;
+}
+
+/* =========================================================
+PROFESSIONAL PRINT ARCHITECTURE
+========================================================= */
+
+/*
+KEY FIX:
+
+Instead of fixed positioning for BOTH header/footer,
+we reserve print-safe space using margins and padding.
+
+This avoids:
+- overlap
+- hidden rows
+- second page collision
+- footer disappearing
+*/
+
+/* HEADER */
+
+.pdf-header{
+position:fixed;
+top:0;
+left:0;
+right:0;
+height:85px;
+z-index:9999;
+}
+
+/* FOOTER */
+
+.pdf-footer{
+position:fixed;
+bottom:0;
+left:0;
+right:0;
+height:65px;
+z-index:9999;
+}
+
+/* BODY SAFE AREA */
+
+.pdf-body{
+padding-top:100px;
+padding-bottom:90px;
+padding-left:0;
+padding-right:0;
+}
+
+/* TABLE HANDLING */
+
+table{
+width:100%;
+page-break-inside:auto;
+}
+
+thead{
+display:table-header-group;
+}
+
+tfoot{
+display:table-footer-group;
+}
+
+tr{
+page-break-inside:avoid;
+break-inside:avoid;
+}
+
+td,
+th{
+page-break-inside:avoid;
+break-inside:avoid;
+}
+
+/* PREVENT SPLIT */
+
+.client-box,
+.total-wrapper,
+.terms-box,
+.signature-section{
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+/* KEEP TOTALS TOGETHER */
+
+.total-box{
+break-inside:avoid;
+page-break-inside:avoid;
+}
+
+/* FOOTER SAFE WIDTH */
+
+.footer-inner{
+width:100%;
+max-width:100%;
+overflow:hidden;
+}
+
+/* REMOVE ACTION COLUMN */
+
+.no-print{
+display:none !important;
+}
+
+/* BETTER PAGE FLOW */
+
+.quote-title{
+margin-top:0;
+}
+
+/* IMPROVED TEXT RENDERING */
+
+body{
+-webkit-font-smoothing:antialiased;
+-moz-osx-font-smoothing:grayscale;
+}
+
+}
+
+/* =========================================================
+MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+body{
+padding:10px;
+}
+
+.form-wrapper,
+.quotation-document{
+width:100%;
+overflow-x:auto;
+}
+
+.client-details{
+grid-template-columns:1fr;
+}
+
+.pdf-header{
+flex-direction:column;
+align-items:flex-start;
+gap:10px;
+}
+
+.info-bar{
+flex-direction:column;
+}
+
+}
+.header-left img{
+width:65px;
+height:65px;
+object-fit:contain;
+display:block;
+print-color-adjust:exact !important;
+-webkit-print-color-adjust:exact !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- =========================================================
+FORM SECTION
+========================================================= -->
+
+<div class="form-wrapper no-print">
+
+<div class="section-title">
+Create Professional Quotation
+</div>
+
+<div class="row g-3 mb-4">
+
+<div class="col-md-6">
+<input type="text" id="clientName" class="form-control" placeholder="Client Name">
+</div>
+
+<div class="col-md-6">
+<input type="text" id="clientPhone" class="form-control" placeholder="Phone Number">
+</div>
+
+<div class="col-md-6">
+<input type="email" id="clientEmail" class="form-control" placeholder="Email Address">
+</div>
+
+<div class="col-md-6">
+<input type="text" id="clientLocation" class="form-control" placeholder="Project Location">
+</div>
+
+</div>
+
+<hr class="mb-4">
+
+<div class="section-title">
+Add Quotation Item
+</div>
+
+<div class="row g-3">
+
+<div class="col-md-4">
+<input type="text" id="description" class="form-control" placeholder="Item Description">
+</div>
+
+<div class="col-md-2">
+<input type="text" id="unit" class="form-control" placeholder="Unit">
+</div>
+
+<div class="col-md-2">
+<input type="number" id="quantity" class="form-control" placeholder="Quantity">
+</div>
+
+<div class="col-md-2">
+<input type="number" id="unitPrice" class="form-control" placeholder="Price Per Unit">
+</div>
+
+<div class="col-md-2">
+<button class="btn btn-main w-100" onclick="addItem()">
+Add Item
+</button>
+</div>
+
+</div>
+
+<hr class="my-4">
+
+<div class="section-title">
+Additional Project Notes
+</div>
+
+<textarea
+id="manualNotes"
+class="form-control"
+placeholder="Enter project-specific notes, exclusions, warranty terms, payment conditions, etc."></textarea>
+
+</div>
+
+<!-- =========================================================
+QUOTATION DOCUMENT
+========================================================= -->
+
+<div class="quotation-document">
+
+<!-- HEADER -->
+
+<div class="pdf-header">
+
+<div class="header-left">
+
+    <img
+    src="https://thotaaquotationgenerator.github.io/Quotation/Logo.png"
+    alt="Logo">
+
+<div class="company-name">
+THOTAA Constructions & Interiors
+</div>
+
+</div>
+
+</div>
+
+<!-- BODY -->
+
+<div class="pdf-body">
+
+<div class="quote-title">
+QUOTATION
+</div>
+
+<!-- INFO -->
+
+<div class="info-bar">
+
+<div id="quotationDate"></div>
+
+<div id="quotationNumber"></div>
+
+</div>
+
+<!-- CLIENT -->
+
+<div class="client-box">
+
+<div class="client-heading">
+Client Details
+</div>
+
+<div class="client-details">
+
+<p>
+<strong>Name :</strong>
+<span id="showName"></span>
+</p>
+
+<p>
+<strong>Phone :</strong>
+<span id="showPhone"></span>
+</p>
+
+<p>
+<strong>Email :</strong>
+<span id="showEmail"></span>
+</p>
+
+<p>
+<strong>Project Location :</strong>
+<span id="showLocation"></span>
+</p>
+
+</div>
+
+</div>
+
+<!-- TABLE -->
+
+<div class="table-responsive">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th style="width:7%">Sl No</th>
+
+<th style="width:42%">Item Description</th>
+
+<th style="width:12%">Unit</th>
+
+<th style="width:12%">Quantity</th>
+
+<th style="width:13%">Price / Unit</th>
+
+<th style="width:14%">Total Price</th>
+
+<th class="no-print">Action</th>
+
+</tr>
+
+</thead>
+
+<tbody id="quotationTable"></tbody>
+
+</table>
+
+</div>
+
+<!-- TOTAL -->
+
+<div class="total-wrapper">
+
+<div class="total-box">
+
+<div class="total-row">
+
+<span>Subtotal</span>
+
+<span>
+Rs. <span id="subtotal">0</span>
+</span>
+
+</div>
+
+<div class="total-row">
+
+<span>GST (18%)</span>
+
+<span>
+Rs. <span id="gst">0</span>
+</span>
+
+</div>
+
+<div class="total-row">
+
+<span>Total Amount</span>
+
+<span>
+Rs. <span id="grandTotal">0</span>
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- TERMS -->
+
+<div class="terms-box">
+
+<h5>
+Terms & Conditions
+</h5>
+
+<ul id="termsList">
+
+<li>30% advance payment is required before commencement of work.</li>
+
+<li>Material prices may vary depending on market conditions.</li>
+
+<li>Additional works beyond quotation scope will be charged separately.</li>
+
+<li>Electrical, plumbing, painting, false ceiling and civil works can also be undertaken on paid basis.</li>
+
+<li>Natural variations in laminates, marble, wood and finishes may occur.</li>
+
+<li>Project timelines depend on site conditions and material availability.</li>
+
+<li>Warranty is applicable only for manufacturing defects.</li>
+
+<li>Quotation validity: 15 Days from date of issue.</li>
+
+<li>This is a computer-generated quotation and does not require physical seal.</li>
+
+</ul>
+
+</div>
+
+<!-- SIGNATURE -->
+
+<div class="signature-section">
+
+<div class="signature-box">
+
+<img src="sign.png" alt="Signature">
+
+<p>
+Authorized Signature
+</p>
+
+<p>
+THOTAA Constructions & Interiors
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- FOOTER -->
+
+<div class="pdf-footer">
+
+<div class="footer-inner">
+
+<div class="footer-row">
+
+<i class="bi bi-geo-alt-fill"></i>
+
+<span>
+10-3-444/94, P S NAGAR, Near ST ANNS GIRLS HIGH SCHOOL, Hyderabad, Telangana 500057
+</span>
+
+</div>
+
+<div class="footer-row">
+
+<i class="bi bi-telephone-fill"></i>
+
+<span>
++91 8790312441
+</span>
+
+<span>|</span>
+
+<i class="bi bi-envelope-fill"></i>
+
+<span>
+thotaa.official@gmail.com
+</span>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- =========================================================
+BUTTONS
+========================================================= -->
+
+<div class="action-buttons no-print">
+
+<button class="btn btn-main"
+onclick="generateQuotation()">
+
+Generate Quotation
+
+</button>
+
+<button class="btn btn-dark"
+onclick="window.print()">
+
+Download / Print PDF
+
+</button>
+
+</div>
+
+<!-- =========================================================
+SCRIPT
+========================================================= -->
+
+<script>
+
+/* =========================================================
+DATE + QUOTATION NUMBER
+========================================================= */
+
+document.getElementById('quotationDate').innerText =
+"Date : " + new Date().toLocaleDateString();
+
+document.getElementById('quotationNumber').innerText =
+"Quotation No : QT-" + Math.floor(Math.random()*100000);
+
+/* =========================================================
+ITEM STORAGE
+========================================================= */
+
+let quotationItems = [];
+
+/* =========================================================
+ADD ITEM
+========================================================= */
+
+function addItem(){
+
+const description =
+document.getElementById('description').value.trim();
+
+const unit =
+document.getElementById('unit').value.trim();
+
+const quantity =
+Number(document.getElementById('quantity').value);
+
+const unitPrice =
+Number(document.getElementById('unitPrice').value);
+
+if(!description || !unit || !quantity || !unitPrice){
+
+alert("Please fill all fields");
+
+return;
+
+}
+
+const total = quantity * unitPrice;
+
+quotationItems.push({
+
+description,
+unit,
+quantity,
+unitPrice,
+total
+
+});
+
+renderTable();
+
+clearFields();
+
+}
+
+/* =========================================================
+CLEAR FIELDS
+========================================================= */
+
+function clearFields(){
+
+document.getElementById('description').value = '';
+
+document.getElementById('unit').value = '';
+
+document.getElementById('quantity').value = '';
+
+document.getElementById('unitPrice').value = '';
+
+}
+
+/* =========================================================
+RENDER TABLE
+========================================================= */
+
+function renderTable(){
+
+const table =
+document.getElementById('quotationTable');
+
+table.innerHTML = '';
+
+let subtotal = 0;
+
+quotationItems.forEach((item,index)=>{
+
+subtotal += item.total;
+
+table.innerHTML += `
+
+<tr>
+
+<td>
+${index + 1}
+</td>
+
+<td class="desc">
+${item.description}
+</td>
+
+<td>
+${item.unit}
+</td>
+
+<td>
+${item.quantity}
+</td>
+
+<td>
+Rs. ${item.unitPrice.toLocaleString()}
+</td>
+
+<td>
+Rs. ${item.total.toLocaleString()}
+</td>
+
+<td class="no-print">
+
+<button
+class="btn btn-danger btn-sm"
+onclick="removeItem(${index})">
+
+Remove
+
+</button>
+
+</td>
+
+</tr>
+
+`;
+
+});
+
+const gst = subtotal * 0.18;
+
+const grandTotal = subtotal + gst;
+
+document.getElementById('subtotal').innerText =
+subtotal.toLocaleString();
+
+document.getElementById('gst').innerText =
+gst.toLocaleString();
+
+document.getElementById('grandTotal').innerText =
+grandTotal.toLocaleString();
+
+}
+
+/* =========================================================
+REMOVE ITEM
+========================================================= */
+
+function removeItem(index){
+
+quotationItems.splice(index,1);
+
+renderTable();
+
+}
+
+/* =========================================================
+GENERATE QUOTATION
+========================================================= */
+
+function generateQuotation(){
+
+document.getElementById('showName').innerText =
+document.getElementById('clientName').value;
+
+document.getElementById('showPhone').innerText =
+document.getElementById('clientPhone').value;
+
+document.getElementById('showEmail').innerText =
+document.getElementById('clientEmail').value;
+
+document.getElementById('showLocation').innerText =
+document.getElementById('clientLocation').value;
+
+/* =========================================================
+MERGE NOTES INTO TERMS
+========================================================= */
+
+const notes =
+document.getElementById('manualNotes')
+.value
+.trim();
+
+const termsList =
+document.getElementById('termsList');
+
+/* REMOVE OLD NOTES */
+
+const oldNotes =
+document.querySelector('.dynamic-notes');
+
+if(oldNotes){
+
+oldNotes.remove();
+
+}
+
+/* ADD NEW NOTES INSIDE TERMS */
+
+if(notes !== ''){
+
+const li = document.createElement('li');
+
+li.classList.add('dynamic-notes');
+
+li.innerHTML = `
+
+<strong>Additional Project Notes:</strong>
+<br><br>
+
+${notes.replace(/\n/g,'<br>')}
+
+`;
+
+termsList.appendChild(li);
+
+}
+
+alert("Quotation Updated Successfully");
+
+}
+
+</script>
+
+</body>
+
+</html>
